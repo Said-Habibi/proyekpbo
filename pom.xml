@@ -5,12 +5,43 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.projectpbo</groupId>
-    <artifactId>proyekpbo</artifactId>
+    <artifactId>ProjectPOS</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+    <dependencies>
+        <dependency>
+            <groupId>com.unri.pbo</groupId>
+            <artifactId>library-pos</artifactId>
+            <version>1.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/lib/ProjectPOS.jar</systemPath>
+        </dependency>
+        <!-- MySQL JDBC Connector untuk koneksi ke database LAMP -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>8.2.0</version>
+        </dependency>
+    </dependencies>
 
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <configuration>
+                    <mainClass>com.projectpbo.Main</mainClass>
+                    <additionalClasspathElements>
+                        <additionalClasspathElement>${project.basedir}/lib/ProjectPOS.jar</additionalClasspathElement>
+                    </additionalClasspathElements>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>
