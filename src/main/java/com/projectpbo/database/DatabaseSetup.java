@@ -10,6 +10,7 @@ import java.sql.Statement;
  */
 public class DatabaseSetup {
 
+    /** NOTE: Membuat database beserta 9 tabel relasional (produk, pelanggan, supplier, karyawan, penjualan, detail_penjualan, pembelian, detail_pembelian, riwayat_transaksi), migrasi kolom, dan mengisi data awal otomatis. | Keyword: inisialisasiDatabase setup ddl tabel migrasi database */
     public static boolean inisialisasiDatabase() {
         // Langkah 1: Buat database jika belum ada
         try (Connection serverConn = DatabaseConnection.getServerConnection();
@@ -166,6 +167,7 @@ public class DatabaseSetup {
         }
     }
 
+    /** NOTE: Mengisi data sampel awal (seed data) produk baju, pelanggan, supplier, dan kasir menggunakan INSERT IGNORE agar tidak menimpa data yang sudah ada. | Keyword: isiDataAwal seed sample data database */
     private static void isiDataAwal(Statement stmt) {
         try {
             stmt.executeUpdate("""

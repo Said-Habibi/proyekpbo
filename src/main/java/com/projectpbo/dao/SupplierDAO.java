@@ -11,6 +11,7 @@ import java.util.List;
  */
 public class SupplierDAO {
 
+    /** NOTE: Mengambil seluruh daftar supplier konveksi dari tabel supplier diurutkan berdasarkan id_supplier ASC. | Keyword: getAllSupplier select read list supplier konveksi dao */
     public List<Supplier> getAllSupplier() {
         List<Supplier> list = new ArrayList<>();
         String sql = "SELECT * FROM supplier ORDER BY id_supplier ASC";
@@ -35,6 +36,7 @@ public class SupplierDAO {
         return list;
     }
 
+    /** NOTE: Mencari satu data supplier berdasarkan id_supplier; mengembalikan null jika tidak ditemukan. | Keyword: getSupplierById cari supplier id dao */
     public Supplier getSupplierById(String idSupplier) {
         String sql = "SELECT * FROM supplier WHERE id_supplier = ?";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -58,6 +60,7 @@ public class SupplierDAO {
         return null;
     }
 
+    /** NOTE: Menyimpan data supplier konveksi baru ke tabel supplier (INSERT). | Keyword: insertSupplier tambah create supplier dao */
     public boolean insertSupplier(Supplier s) {
         String sql = "INSERT INTO supplier (id_supplier, nama, alamat, no_telepon, nama_perusahaan) "
                    + "VALUES (?, ?, ?, ?, ?)";
@@ -77,6 +80,7 @@ public class SupplierDAO {
         }
     }
 
+    /** NOTE: Memperbarui data kontak, alamat, telepon, dan nama perusahaan supplier berdasarkan id_supplier (UPDATE). | Keyword: updateSupplier ubah edit supplier dao */
     public boolean updateSupplier(Supplier s) {
         String sql = "UPDATE supplier SET nama = ?, alamat = ?, no_telepon = ?, nama_perusahaan = ? "
                    + "WHERE id_supplier = ?";
@@ -96,6 +100,7 @@ public class SupplierDAO {
         }
     }
 
+    /** NOTE: Menghapus data supplier dari tabel supplier berdasarkan id_supplier (DELETE). | Keyword: deleteSupplier hapus supplier dao */
     public boolean deleteSupplier(String idSupplier) {
         String sql = "DELETE FROM supplier WHERE id_supplier = ?";
         try (Connection conn = DatabaseConnection.getConnection();

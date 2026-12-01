@@ -21,6 +21,7 @@ public class PengaturanDbPanel extends JPanel {
     private JLabel lblStatusKoneksi;
     private JTextArea txtLog;
 
+    /** NOTE: Constructor PengaturanDbPanel: menyiapkan panel konfigurasi database MySQL LAMP dan memuat nilai konfigurasi aktif. | Keyword: constructor pengaturanDbPanel konfigurasi mysql gui */
     public PengaturanDbPanel(MainFrame mainFrame) {
         this.mainFrame = mainFrame;
 
@@ -32,6 +33,7 @@ public class PengaturanDbPanel extends JPanel {
         muatKonfigurasiSaatIni();
     }
 
+    /** NOTE: Menyusun UI PengaturanDbPanel: kiri form host/port/db/user/password + tombol Uji/Simpan/Inisialisasi, kanan konsol log diagnostik dan panduan LAMP Ubuntu. | Keyword: initUI form konfigurasi log lamp pengaturanDbPanel gui */
     private void initUI() {
         JPanel leftCard = UIUtils.createCardPanel();
         leftCard.setPreferredSize(new Dimension(460, 0));
@@ -144,6 +146,7 @@ public class PengaturanDbPanel extends JPanel {
         add(rightCard, BorderLayout.CENTER);
     }
 
+    /** NOTE: Mengisi field input form dengan konfigurasi host, port, nama database, dan username dari DatabaseConnection lalu langsung menguji koneksi. | Keyword: muatKonfigurasiSaatIni load form pengaturanDbPanel */
     private void muatKonfigurasiSaatIni() {
         txtHost.setText(DatabaseConnection.getHost());
         txtPort.setText(String.valueOf(DatabaseConnection.getPort()));
@@ -154,6 +157,7 @@ public class PengaturanDbPanel extends JPanel {
         ujiKoneksi();
     }
 
+    /** NOTE: Menguji koneksi ke server MySQL/MariaDB via DatabaseConnection.testConnection, mencatat hasilnya ke log diagnostik, dan memperbarui badge status di MainFrame. | Keyword: ujiKoneksi test koneksi database log pengaturanDbPanel */
     private void ujiKoneksi() {
         appendLog("Menguji koneksi ke " + txtHost.getText().trim() + ":" + txtPort.getText().trim() + "...");
         boolean ok = DatabaseConnection.testConnection();
@@ -171,6 +175,7 @@ public class PengaturanDbPanel extends JPanel {
         mainFrame.updateStatusKoneksi(ok);
     }
 
+    /** NOTE: Memvalidasi port angka lalu menyimpan konfigurasi koneksi baru ke database.properties dan me-refresh seluruh data aplikasi. | Keyword: simpanKonfigurasi save properties pengaturanDbPanel */
     private void simpanKonfigurasi() {
         try {
             String host = txtHost.getText().trim();
@@ -189,6 +194,7 @@ public class PengaturanDbPanel extends JPanel {
         }
     }
 
+    /** NOTE: Meminta konfirmasi pengguna lalu memanggil DatabaseSetup.inisialisasiDatabase() untuk membuat DB, tabel, dan data sampel otomatis. | Keyword: inisialisasiDatabase setup tabel sampel pengaturanDbPanel */
     private void inisialisasiDatabase() {
         int confirm = JOptionPane.showConfirmDialog(this,
                 "Inisialisasi akan membuat database dan tabel otomatis (beserta data sampel awal).\nLanjutkan?",
@@ -209,6 +215,7 @@ public class PengaturanDbPanel extends JPanel {
         }
     }
 
+    /** NOTE: Menambahkan baris pesan baru ke area log diagnostik dan menggulir kursor otomatis ke baris paling bawah. | Keyword: appendLog konsol diagnostik pengaturanDbPanel */
     private void appendLog(String msg) {
         txtLog.append(msg + "\n");
         txtLog.setCaretPosition(txtLog.getDocument().getLength());

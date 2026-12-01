@@ -21,6 +21,7 @@ public class DashboardPanel extends JPanel {
     private JLabel lblStatusDb;
     private JLabel lblKasirInfo;
 
+    /** NOTE: Constructor DashboardPanel: mengatur layout dasar, membangun komponen UI ringkasan, dan langsung memuat statistik awal. | Keyword: constructor dashboardPanel statistik gui */
     public DashboardPanel(MainFrame mainFrame, TokoBajuService service) {
         this.mainFrame = mainFrame;
         this.service = service;
@@ -33,6 +34,7 @@ public class DashboardPanel extends JPanel {
         refreshData();
     }
 
+    /** NOTE: Menyusun tampilan Dashboard: kartu sambutan kasir, 4 kartu statistik (Produk, Pelanggan, Supplier, DB), tombol aksi cepat, dan ringkasan konsep PBO. | Keyword: initUI layout dashboard statistik navigasi pbo gui */
     private void initUI() {
         // Welcome Card
         JPanel topCard = UIUtils.createCardPanel();
@@ -144,6 +146,7 @@ public class DashboardPanel extends JPanel {
         add(centerPanel, BorderLayout.CENTER);
     }
 
+    /** NOTE: Helper pembuat kartu statistik ringkas berisi judul kecil di atas dan angka besar berwarna aksen di tengah. | Keyword: createStatCard kartu statistik dashboard gui */
     private JPanel createStatCard(String title, JLabel valueLabel, Color accentColor) {
         JPanel card = UIUtils.createCardPanel();
         card.setLayout(new BorderLayout(6, 6));
@@ -160,6 +163,7 @@ public class DashboardPanel extends JPanel {
         return card;
     }
 
+    /** NOTE: Memperbarui status koneksi DB, menghitung total produk/pelanggan/supplier dari DAO, dan menampilkan info kasir aktif di Dashboard. | Keyword: refreshData statistik dashboard database kasir gui */
     public void refreshData() {
         boolean dbOk = DatabaseConnection.testConnection();
         lblStatusDb.setText(dbOk ? "TERKONEKSI" : "TERPUTUS");

@@ -28,6 +28,7 @@ public class PelangganPanel extends JPanel {
     private JSpinner spnDiskon;
     private JSpinner spnPoin;
 
+    /** NOTE: Constructor PelangganPanel: membangun antarmuka manajemen pelanggan Reguler & Member lalu memuat data dari database. | Keyword: constructor pelangganPanel crud member gui */
     public PelangganPanel(MainFrame mainFrame, TokoBajuService service) {
         this.mainFrame = mainFrame;
         this.service = service;
@@ -40,6 +41,7 @@ public class PelangganPanel extends JPanel {
         refreshData();
     }
 
+    /** NOTE: Menyusun UI split-pane PelangganPanel: kiri tabel daftar pelanggan, kanan form input (aktifkan diskon/poin otomatis jika jenis Member) & tombol CRUD. | Keyword: initUI tabel form member pelangganPanel gui */
     private void initUI() {
         // Left Side: Tabel Pelanggan
         JPanel leftPanel = UIUtils.createCardPanel();
@@ -165,6 +167,7 @@ public class PelangganPanel extends JPanel {
         add(split, BorderLayout.CENTER);
     }
 
+    /** NOTE: Menambah atau mengubah data pelanggan (isNew=true untuk insert, false untuk update); otomatis instansiasi PelangganMember jika jenis "Member". | Keyword: simpanPelanggan tambah ubah member reguler pelangganPanel gui */
     private void simpanPelanggan(boolean isNew) {
         String id = txtId.getText().trim();
         String nama = txtNama.getText().trim();
@@ -202,6 +205,7 @@ public class PelangganPanel extends JPanel {
         }
     }
 
+    /** NOTE: Meminta konfirmasi lalu menghapus pelanggan terpilih melalui PelangganDAO.deletePelanggan. | Keyword: hapusPelanggan delete konfirmasi pelangganPanel gui */
     private void hapusPelanggan() {
         String id = txtId.getText().trim();
         if (id.isEmpty()) {
@@ -225,6 +229,7 @@ public class PelangganPanel extends JPanel {
         }
     }
 
+    /** NOTE: Mengembalikan form pelanggan ke kondisi awal, menonaktifkan spinner poin/diskon, dan menghapus seleksi tabel. | Keyword: resetForm clear form pelangganPanel gui */
     private void resetForm() {
         txtId.setText("");
         txtId.setEditable(true);
@@ -239,6 +244,7 @@ public class PelangganPanel extends JPanel {
         tablePelanggan.clearSelection();
     }
 
+    /** NOTE: Mengambil ulang data seluruh pelanggan dari PelangganDAO dan menampilkannya ke tabel beserta poin serta diskon member. | Keyword: refreshData muat tabel pelangganPanel gui */
     public void refreshData() {
         tableModel.setRowCount(0);
         List<Pelanggan> list = service.getPelangganDAO().getAllPelanggan();

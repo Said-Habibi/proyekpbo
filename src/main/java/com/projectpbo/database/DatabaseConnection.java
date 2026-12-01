@@ -27,10 +27,12 @@ public class DatabaseConnection {
         loadConfig();
     }
 
+    /** NOTE: Private constructor untuk menerapkan pola desain Singleton agar kelas tidak dapat diinstansiasi dari luar. | Keyword: singleton constructor database */
     private DatabaseConnection() {
         // Private constructor untuk Singleton
     }
 
+    /** NOTE: Membaca konfigurasi host, port, nama DB, username, dan password dari file database.properties; jika belum ada maka membuat file default. | Keyword: loadConfig konfigurasi properties database */
     public static void loadConfig() {
         File file = new File(CONFIG_FILE);
         Properties props = new Properties();
@@ -52,6 +54,7 @@ public class DatabaseConnection {
         }
     }
 
+    /** NOTE: Memperbarui parameter koneksi di memori lalu menyimpannya secara permanen ke file database.properties. | Keyword: saveConfig simpan konfigurasi database properties */
     public static void saveConfig(String newHost, int newPort, String newDbName, String newUser, String newPass) {
         host = newHost;
         port = newPort;
@@ -73,14 +76,17 @@ public class DatabaseConnection {
         }
     }
 
+    /** NOTE: Membentuk string JDBC URL lengkap menuju database toko baju (toko_baju_db) dengan timezone Asia/Jakarta. | Keyword: getDbUrl jdbc url mysql database */
     public static String getDbUrl() {
         return "jdbc:mysql://" + host + ":" + port + "/" + dbName + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Jakarta";
     }
 
+    /** NOTE: Membentuk string JDBC URL ke server MySQL tanpa nama database, digunakan saat membuat database baru otomatis. | Keyword: getServerUrl jdbc url server mysql */
     public static String getServerUrl() {
         return "jdbc:mysql://" + host + ":" + port + "/?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Jakarta";
     }
 
+    /** NOTE: Mengembalikan objek Connection aktif ke database (Singleton); membuka koneksi baru via DriverManager jika belum ada atau sudah tertutup. | Keyword: getConnection koneksi jdbc singleton mysql */
     public static Connection getConnection() throws SQLException {
         if (connection == null || connection.isClosed()) {
             try {
@@ -93,6 +99,7 @@ public class DatabaseConnection {
         return connection;
     }
 
+    /** NOTE: Membuka koneksi baru ke level server MySQL (tanpa memilih database) untuk proses inisialisasi CREATE DATABASE. | Keyword: getServerConnection koneksi server mysql setup */
     public static Connection getServerConnection() throws SQLException {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
@@ -102,6 +109,7 @@ public class DatabaseConnection {
         return DriverManager.getConnection(getServerUrl(), username, password);
     }
 
+    /** NOTE: Menguji apakah koneksi database MySQL/MariaDB dapat terhubung dan masih terbuka; mengembalikan true jika berhasil. | Keyword: testConnection uji cek koneksi database */
     public static boolean testConnection() {
         try {
             Connection conn = getConnection();
@@ -111,6 +119,7 @@ public class DatabaseConnection {
         }
     }
 
+    /** NOTE: Menutup koneksi database yang aktif serta menghentikan thread cleanup driver MySQL saat aplikasi ditutup. | Keyword: closeConnection tutup koneksi database cleanup */
     public static void closeConnection() {
         try {
             if (connection != null && !connection.isClosed()) {
@@ -125,8 +134,12 @@ public class DatabaseConnection {
     }
 
     // Getter untuk info konfigurasi
+    /** NOTE: Mengambil alamat host database yang sedang dikonfigurasi. | Keyword: getter host database */
     public static String getHost() { return host; }
+    /** NOTE: Mengambil nomor port database yang sedang dikonfigurasi. | Keyword: getter port database */
     public static int getPort() { return port; }
+    /** NOTE: Mengambil nama database yang sedang dikonfigurasi. | Keyword: getter dbName nama database */
     public static String getDbName() { return dbName; }
+    /** NOTE: Mengambil username database yang sedang dikonfigurasi. | Keyword: getter username database */
     public static String getUsername() { return username; }
 }

@@ -52,7 +52,7 @@ public class UIUtils {
     /**
      * Mengatur Look and Feel ke Nimbus dengan penyesuaian warna global,
      * untuk mencegah tabrakan warna dari tema OS (misal: GTK Dark theme pada Ubuntu).
-     */
+     * NOTE: Mengaktifkan tema Nimbus Swing dan menimpa warna default komponen UIManager agar tampilan konsisten dan kontras tinggi di semua OS. | Keyword: setupLookAndFeel tema nimbus warna swing ui */
     public static void setupLookAndFeel() {
         try {
             for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
@@ -93,18 +93,20 @@ public class UIUtils {
         UIManager.put("TabbedPane.selected", Color.WHITE);
     }
 
+    /** NOTE: Memformat nilai BigDecimal menjadi string mata uang Rupiah (contoh: "Rp 110.000"); mengembalikan "Rp 0" jika null. | Keyword: formatRupiah mata uang bigdecimal ui */
     public static String formatRupiah(BigDecimal amount) {
         if (amount == null) return "Rp 0";
         return CURRENCY_FORMAT.format(amount);
     }
 
+    /** NOTE: Overload formatRupiah untuk nilai bertipe double menjadi string Rupiah. | Keyword: formatRupiah double overload ui */
     public static String formatRupiah(double amount) {
         return CURRENCY_FORMAT.format(amount);
     }
 
     /**
      * Membuat tombol solid bergaya modern dengan kontras tinggi yang tidak terpengaruh tema OS.
-     */
+     * NOTE: Factory helper untuk membuat JButton berwarna solid dengan border membulat, padding, dan kursor tangan. | Keyword: createButton tombol factory button swing ui */
     public static JButton createButton(String text, Color bgColor, Color fgColor) {
         JButton btn = new JButton(text);
         btn.setFont(FONT_BOLD);
@@ -120,18 +122,22 @@ public class UIUtils {
         return btn;
     }
 
+    /** NOTE: Membuat tombol aksi utama berwarna biru cerah (Primary). | Keyword: createPrimaryButton tombol biru ui */
     public static JButton createPrimaryButton(String text) {
         return createButton(text, COLOR_PRIMARY_LIGHT, Color.WHITE);
     }
 
+    /** NOTE: Membuat tombol konfirmasi/sukses berwarna hijau emerald (Success). | Keyword: createSuccessButton tombol hijau simpan bayar ui */
     public static JButton createSuccessButton(String text) {
         return createButton(text, COLOR_SUCCESS, Color.WHITE);
     }
 
+    /** NOTE: Membuat tombol aksi destruktif/hapus berwarna merah crimson (Danger). | Keyword: createDangerButton tombol merah hapus ui */
     public static JButton createDangerButton(String text) {
         return createButton(text, COLOR_DANGER, Color.WHITE);
     }
 
+    /** NOTE: Membuat tombol sekunder berwarna abu terang dengan border halus (misal Reset/Refresh). | Keyword: createSecondaryButton tombol sekunder reset ui */
     public static JButton createSecondaryButton(String text) {
         JButton btn = createButton(text, new Color(241, 245, 249), COLOR_TEXT_MAIN);
         btn.setBorder(new CompoundBorder(
@@ -141,6 +147,7 @@ public class UIUtils {
         return btn;
     }
 
+    /** NOTE: Membuat panel kartu putih ber-border abu muda dengan padding 16px untuk membungkus konten UI. | Keyword: createCardPanel panel kartu card ui */
     public static JPanel createCardPanel() {
         JPanel card = new JPanel();
         card.setBackground(COLOR_CARD);
@@ -151,6 +158,7 @@ public class UIUtils {
         return card;
     }
 
+    /** NOTE: Menyeragamkan gaya JTable (font, tinggi baris 28px, warna grid, header tebal, dan perataan tengah untuk angka Integer). | Keyword: styleTable jtable tabel styling ui */
     public static void styleTable(JTable table) {
         table.setFont(FONT_REGULAR);
         table.setBackground(Color.WHITE);
@@ -175,6 +183,7 @@ public class UIUtils {
         table.setDefaultRenderer(Integer.class, centerRenderer);
     }
 
+    /** NOTE: Membuat JTextField dengan border tegas, padding, dan warna teks kontras tinggi. | Keyword: createTextField input field form ui */
     public static JTextField createTextField(int columns) {
         JTextField field = new JTextField(columns);
         field.setFont(FONT_REGULAR);
@@ -188,6 +197,7 @@ public class UIUtils {
         return field;
     }
 
+    /** NOTE: Membuat JLabel tebal berwarna gelap untuk label input form. | Keyword: createFormLabel label form ui */
     public static JLabel createFormLabel(String text) {
         JLabel label = new JLabel(text);
         label.setFont(FONT_BOLD);
@@ -195,6 +205,7 @@ public class UIUtils {
         return label;
     }
 
+    /** NOTE: Menyeragamkan gaya JComboBox beserta custom renderer agar warna item terpilih kontras dan jelas. | Keyword: styleComboBox dropdown combobox renderer ui */
     public static <T> void styleComboBox(JComboBox<T> box) {
         box.setFont(FONT_REGULAR);
         box.setBackground(Color.WHITE);

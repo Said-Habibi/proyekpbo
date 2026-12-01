@@ -25,6 +25,7 @@ public class TokoBajuService {
     private final SupplierDAO supplierDAO;
     private final TransaksiDAO transaksiDAO;
 
+    /** NOTE: Constructor TokoBajuService untuk menginisialisasi seluruh objek DAO (Produk, Pelanggan, Supplier, Transaksi). | Keyword: constructor service dao inisialisasi */
     public TokoBajuService() {
         this.produkDAO = new ProdukDAO();
         this.pelangganDAO = new PelangganDAO();
@@ -32,15 +33,19 @@ public class TokoBajuService {
         this.transaksiDAO = new TransaksiDAO();
     }
 
+    /** NOTE: Mengambil instance ProdukDAO untuk operasi CRUD produk pakaian. | Keyword: getter produkDAO service */
     public ProdukDAO getProdukDAO() { return produkDAO; }
+    /** NOTE: Mengambil instance PelangganDAO untuk operasi CRUD pelanggan dan poin member. | Keyword: getter pelangganDAO service */
     public PelangganDAO getPelangganDAO() { return pelangganDAO; }
+    /** NOTE: Mengambil instance SupplierDAO untuk operasi CRUD supplier konveksi. | Keyword: getter supplierDAO service */
     public SupplierDAO getSupplierDAO() { return supplierDAO; }
+    /** NOTE: Mengambil instance TransaksiDAO untuk menyimpan dan membaca laporan transaksi. | Keyword: getter transaksiDAO service */
     public TransaksiDAO getTransaksiDAO() { return transaksiDAO; }
 
     /**
      * Memproses transaksi penjualan pakaian di kasir toko baju.
      * Menggunakan kelas Penjualan dan Produk milik dosen.
-     */
+     * NOTE: Memproses penjualan mode CLI: validasi keranjang & stok, hitung diskon + poin member (1 poin/Rp10rb), finalisasi, simpan DB, dan cetak nota konsol. | Keyword: prosesPenjualan kasir cli diskon poin stok transaksi service */
     public boolean prosesPenjualan(String idPenjualan, Pelanggan pelanggan,
                                    List<ItemPesanan> daftarItem, Kasir kasir) {
         if (daftarItem == null || daftarItem.isEmpty()) {
@@ -97,7 +102,7 @@ public class TokoBajuService {
     /**
      * Memproses restock / kulakan pakaian dari supplier konveksi.
      * Menggunakan kelas Pembelian dan Produk milik dosen.
-     */
+     * NOTE: Memproses pembelian/restock mode CLI: validasi daftar item, catat ke objek Pembelian, finalisasi, simpan DB (tambah stok), dan cetak bukti. | Keyword: prosesPembelian restock cli supplier stok transaksi service */
     public boolean prosesPembelian(String idPembelian, Supplier supplier,
                                    List<ItemPesanan> daftarItem, String petugas) {
         if (daftarItem == null || daftarItem.isEmpty()) {
@@ -127,6 +132,7 @@ public class TokoBajuService {
         }
     }
 
+    /** NOTE: Membuat ID transaksi unik berformat "<prefix>-yyMMddHHmmss" (misal PJ-261201... atau PB-261201...). | Keyword: generateIdTransaksi id generator prefix timestamp service */
     public static String generateIdTransaksi(String prefix) {
         String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyMMddHHmmss"));
         return prefix + "-" + timestamp;
@@ -139,7 +145,7 @@ public class TokoBajuService {
     /**
      * Memproses transaksi penjualan untuk antarmuka GUI,
      * mengembalikan status, pesan, dan struk/nota belanja dalam bentuk teks siap cetak.
-     */
+     * NOTE: Memproses penjualan mode GUI: validasi stok, hitung subtotal, diskon & poin member, cek kecukupan tunai & kembalian, simpan ke DB, dan susun teks struk nota. | Keyword: prosesPenjualanGUI kasir gui diskon poin tunai kembalian nota service */
     public HasilTransaksi prosesPenjualanGUI(String idPenjualan, Pelanggan pelanggan,
                                             List<ItemPesanan> daftarItem, Kasir kasir, BigDecimal tunai) {
         if (daftarItem == null || daftarItem.isEmpty()) {
@@ -227,7 +233,7 @@ public class TokoBajuService {
     /**
      * Memproses transaksi pembelian/restock untuk antarmuka GUI,
      * mengembalikan status, pesan, dan bukti penerimaan barang.
-     */
+     * NOTE: Memproses restock/pembelian mode GUI: catat daftar barang masuk ke objek Pembelian, simpan transaksi ke DB, dan susun teks bukti penerimaan barang. | Keyword: prosesPembelianGUI restock gui supplier bukti transaksi service */
     public HasilTransaksi prosesPembelianGUI(String idPembelian, Supplier supplier,
                                             List<ItemPesanan> daftarItem, String petugas) {
         if (daftarItem == null || daftarItem.isEmpty()) {

@@ -16,6 +16,7 @@ import java.util.List;
  */
 public class TransaksiDAO {
 
+    /** NOTE: Menyimpan transaksi penjualan secara atomik (commit/rollback): insert header penjualan, detail_penjualan, kurangi stok produk, dan simpan audit log riwayat_transaksi. | Keyword: simpanPenjualan transaksi commit rollback stok detail audit dao */
     public boolean simpanPenjualan(Penjualan p, String idPelanggan, String kasir) {
         String sqlPenjualan = "INSERT INTO penjualan (id_penjualan, id_pelanggan, tanggal, total, status, kasir) "
                             + "VALUES (?, ?, ?, ?, ?, ?)";
@@ -109,6 +110,7 @@ public class TransaksiDAO {
         }
     }
 
+    /** NOTE: Menyimpan transaksi pembelian/restock secara atomik (commit/rollback): insert header pembelian, detail_pembelian, tambah stok produk, dan simpan audit log. | Keyword: simpanPembelian restock transaksi commit rollback stok audit dao */
     public boolean simpanPembelian(Pembelian p, String idSupplier, String petugas) {
         String sqlPembelian = "INSERT INTO pembelian (id_pembelian, id_supplier, tanggal, total, status, petugas) "
                             + "VALUES (?, ?, ?, ?, ?, ?)";
@@ -198,6 +200,7 @@ public class TransaksiDAO {
         }
     }
 
+    /** NOTE: Mengambil data penjualan (JOIN pelanggan) dan mencetak tabel laporan riwayat penjualan ke konsol untuk mode CLI. | Keyword: cetakLaporanPenjualan laporan penjualan cli konsol dao */
     public void cetakLaporanPenjualan() {
         String sql = """
             SELECT p.id_penjualan, p.tanggal, pel.nama AS nama_pelanggan, p.total, p.status, p.kasir
@@ -236,6 +239,7 @@ public class TransaksiDAO {
         }
     }
 
+    /** NOTE: Mengambil data pembelian/restock (JOIN supplier) dan mencetak tabel laporan riwayat pembelian ke konsol untuk mode CLI. | Keyword: cetakLaporanPembelian laporan restock pembelian cli konsol dao */
     public void cetakLaporanPembelian() {
         String sql = """
             SELECT p.id_pembelian, p.tanggal, s.nama_perusahaan, p.total, p.status, p.petugas
@@ -274,6 +278,7 @@ public class TransaksiDAO {
         }
     }
 
+    /** NOTE: Mengambil 50 log aktivitas terbaru dari tabel riwayat_transaksi dan mencetak tabel audit trail ke konsol untuk mode CLI. | Keyword: cetakSemuaAuditLog audit log riwayat cli konsol dao */
     public void cetakSemuaAuditLog() {
         String sql = "SELECT * FROM riwayat_transaksi ORDER BY waktu DESC LIMIT 50";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -313,6 +318,7 @@ public class TransaksiDAO {
     public record LaporanPembelianItem(String idPembelian, String tanggal, String supplier, BigDecimal total, String status, String petugas) {}
     public record AuditLogItem(String idRiwayat, String idTransaksi, String jenis, String aktivitas, String detail, String user, String waktu) {}
 
+    /** NOTE: Mengambil daftar riwayat penjualan beserta nama pelanggan untuk ditampilkan pada tabel laporan GUI. | Keyword: getDaftarPenjualan laporan penjualan list gui dao */
     public List<LaporanPenjualanItem> getDaftarPenjualan() {
         List<LaporanPenjualanItem> list = new ArrayList<>();
         String sql = """
@@ -340,6 +346,7 @@ public class TransaksiDAO {
         return list;
     }
 
+    /** NOTE: Mengambil daftar riwayat pembelian/restock beserta nama perusahaan supplier untuk ditampilkan pada tabel laporan GUI. | Keyword: getDaftarPembelian laporan restock pembelian list gui dao */
     public List<LaporanPembelianItem> getDaftarPembelian() {
         List<LaporanPembelianItem> list = new ArrayList<>();
         String sql = """
@@ -367,6 +374,7 @@ public class TransaksiDAO {
         return list;
     }
 
+    /** NOTE: Mengambil maksimal 100 catatan audit trail terbaru dari riwayat_transaksi untuk ditampilkan pada tabel audit GUI. | Keyword: getDaftarAuditLog audit trail log list gui dao */
     public List<AuditLogItem> getDaftarAuditLog() {
         List<AuditLogItem> list = new ArrayList<>();
         String sql = "SELECT * FROM riwayat_transaksi ORDER BY waktu DESC LIMIT 100";

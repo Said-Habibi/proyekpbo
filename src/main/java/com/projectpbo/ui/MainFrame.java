@@ -34,6 +34,7 @@ public class MainFrame extends JFrame {
     private LaporanPanel laporanPanel;
     private PengaturanDbPanel pengaturanDbPanel;
 
+    /** NOTE: Constructor MainFrame: menginisialisasi TokoBajuService, kasir default, frame utama, seluruh panel tab, dan memuat data awal. | Keyword: constructor mainframe gui inisialisasi */
     public MainFrame() {
         this.service = new TokoBajuService();
         // Default kasir aktif
@@ -44,6 +45,7 @@ public class MainFrame extends JFrame {
         refreshAllData();
     }
 
+    /** NOTE: Membangun kerangka JFrame utama: ukuran jendela, listener penutup koneksi DB, header brand, info kasir, badge status DB, dan status bar bawah. | Keyword: initFrame layout header statusbar mainframe gui */
     private void initFrame() {
         setTitle("Sistem Kasir & Manajemen Toko Baju (POS) - Tugas Proyek PBO");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -144,6 +146,7 @@ public class MainFrame extends JFrame {
         add(statusBarPanel, BorderLayout.SOUTH);
     }
 
+    /** NOTE: Membuat JTabbedPane berisi 8 modul panel dan memasang listener agar data tab otomatis di-refresh saat tab dipilih. | Keyword: initPanels tab modul navigasi mainframe gui */
     private void initPanels() {
         tabbedPane = new JTabbedPane();
         tabbedPane.setFont(UIUtils.FONT_BOLD);
@@ -185,12 +188,14 @@ public class MainFrame extends JFrame {
         add(tabbedPane, BorderLayout.CENTER);
     }
 
+    /** NOTE: Berpindah ke tab modul tertentu berdasarkan indeks tab (0=Dashboard .. 7=Pengaturan DB). | Keyword: pilihTab navigasi tab mainframe gui */
     public void pilihTab(int index) {
         if (index >= 0 && index < tabbedPane.getTabCount()) {
             tabbedPane.setSelectedIndex(index);
         }
     }
 
+    /** NOTE: Menguji koneksi database dan menyinkronkan ulang data di seluruh panel serta memperbarui status bar bawah. | Keyword: refreshAllData sinkron refresh semua panel mainframe gui */
     public void refreshAllData() {
         boolean dbOk = DatabaseConnection.testConnection();
         updateStatusKoneksi(dbOk);
@@ -206,6 +211,7 @@ public class MainFrame extends JFrame {
         lblStatusBar.setText("Status Data: Diperbarui (" + (dbOk ? "Terhubung MySQL LAMP" : "Offline / Belum Terhubung") + ")");
     }
 
+    /** NOTE: Mengubah warna dan teks badge status koneksi MySQL pada header kanan (hijau Terhubung / merah Terputus). | Keyword: updateStatusKoneksi badge status database header gui */
     public void updateStatusKoneksi(boolean terhubung) {
         if (terhubung) {
             lblDbStatusBadge.setText("● DB MySQL: Terhubung");
@@ -226,6 +232,7 @@ public class MainFrame extends JFrame {
         }
     }
 
+    /** NOTE: Menampilkan dialog pop-up untuk mengganti nama dan shift kasir aktif lalu memperbarui tampilan header dan panel. | Keyword: gantiKasir dialog kasir shift mainframe gui */
     private void gantiKasir() {
         JTextField txtNama = UIUtils.createTextField(15);
         txtNama.setText(kasirAktif.getNama());
@@ -250,10 +257,12 @@ public class MainFrame extends JFrame {
         }
     }
 
+    /** NOTE: Mengambil objek Kasir yang sedang bertugas saat ini. | Keyword: getter kasirAktif mainframe */
     public Kasir getKasirAktif() {
         return kasirAktif;
     }
 
+    /** NOTE: Entry point mode GUI Swing: menerapkan Look & Feel Nimbus, menginisialisasi DB di thread terpisah, lalu menampilkan MainFrame di EDT. | Keyword: main swing edt gui startup mainframe */
     public static void main(String[] args) {
         // Terapkan Look and Feel Nimbus dengan palet kontras tinggi
         UIUtils.setupLookAndFeel();

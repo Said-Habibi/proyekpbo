@@ -10,6 +10,7 @@ import java.awt.datatransfer.StringSelection;
  */
 public class NotaDialog extends JDialog {
 
+    /** NOTE: Constructor NotaDialog: menampilkan jendela modal pratinjau struk/nota font monospaced lengkap dengan tombol Salin ke Clipboard dan Tutup. | Keyword: constructor notaDialog struk nota clipboard cetak gui */
     public NotaDialog(Frame parent, String title, String isiNota) {
         super(parent, title, true);
         setSize(500, 580);

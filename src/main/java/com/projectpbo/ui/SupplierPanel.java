@@ -25,6 +25,7 @@ public class SupplierPanel extends JPanel {
     private JTextField txtTelepon;
     private JTextField txtAlamat;
 
+    /** NOTE: Constructor SupplierPanel: membangun antarmuka kelola data supplier konveksi dan memuat daftar supplier dari DB. | Keyword: constructor supplierPanel crud konveksi gui */
     public SupplierPanel(MainFrame mainFrame, TokoBajuService service) {
         this.mainFrame = mainFrame;
         this.service = service;
@@ -37,6 +38,7 @@ public class SupplierPanel extends JPanel {
         refreshData();
     }
 
+    /** NOTE: Menyusun UI split-pane SupplierPanel: kiri tabel daftar supplier, kanan form data PIC/perusahaan/telepon/alamat dan tombol CRUD. | Keyword: initUI tabel form supplierPanel gui */
     private void initUI() {
         // Left Side: Tabel Supplier
         JPanel leftPanel = UIUtils.createCardPanel();
@@ -137,6 +139,7 @@ public class SupplierPanel extends JPanel {
         add(split, BorderLayout.CENTER);
     }
 
+    /** NOTE: Menyimpan data supplier baru (isNew=true) atau memperbarui supplier yang ada (isNew=false) melalui SupplierDAO setelah validasi ID & nama perusahaan. | Keyword: simpanSupplier tambah ubah supplierPanel gui */
     private void simpanSupplier(boolean isNew) {
         String id = txtId.getText().trim();
         String pic = txtPic.getText().trim();
@@ -164,6 +167,7 @@ public class SupplierPanel extends JPanel {
         }
     }
 
+    /** NOTE: Meminta konfirmasi lalu menghapus data supplier terpilih melalui SupplierDAO.deleteSupplier. | Keyword: hapusSupplier delete konfirmasi supplierPanel gui */
     private void hapusSupplier() {
         String id = txtId.getText().trim();
         if (id.isEmpty()) {
@@ -187,6 +191,7 @@ public class SupplierPanel extends JPanel {
         }
     }
 
+    /** NOTE: Mengosongkan form input supplier, membuka kembali edit ID, dan membersihkan seleksi tabel. | Keyword: resetForm clear form supplierPanel gui */
     private void resetForm() {
         txtId.setText("");
         txtId.setEditable(true);
@@ -197,6 +202,7 @@ public class SupplierPanel extends JPanel {
         tableSupplier.clearSelection();
     }
 
+    /** NOTE: Memuat ulang daftar supplier dari SupplierDAO ke tabel SupplierPanel. | Keyword: refreshData muat tabel supplierPanel gui */
     public void refreshData() {
         tableModel.setRowCount(0);
         List<Supplier> list = service.getSupplierDAO().getAllSupplier();

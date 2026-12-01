@@ -23,6 +23,7 @@ public class MenuUtama {
     private final Scanner scanner;
     private Kasir kasirAktif;
 
+    /** NOTE: Constructor MenuUtama (mode CLI): menginisialisasi TokoBajuService, Scanner input konsol, dan kasir default. | Keyword: constructor menuUtama cli scanner kasir */
     public MenuUtama() {
         this.service = new TokoBajuService();
         this.scanner = new Scanner(System.in);
@@ -30,6 +31,7 @@ public class MenuUtama {
         this.kasirAktif = new Kasir("KR001", "Rian Pratama", "Jl. Anggrek No. 10", "089912345678", "Pagi");
     }
 
+    /** NOTE: Loop utama antarmuka CLI; menampilkan menu navigasi [0-7] dan mengarahkan ke sub-menu hingga pengguna memilih keluar (0). | Keyword: mulai loop menu utama cli navigasi */
     public void mulai() {
         boolean berjalan = true;
         while (berjalan) {
@@ -70,6 +72,7 @@ public class MenuUtama {
         }
     }
 
+    /** NOTE: Mencetak header judul aplikasi POS Toko Baju pada tampilan terminal CLI. | Keyword: tampilkanBanner header cli */
     private void tampilkanBanner() {
         System.out.println("\n=======================================================");
         System.out.println("        SISTEM KASIR & MANAJEMEN TOKO BAJU (POS)       ");
@@ -80,6 +83,7 @@ public class MenuUtama {
     // =========================================================================
     // MENU 1: KELOLA PRODUK / PAKAIAN
     // =========================================================================
+    /** NOTE: Sub-menu CLI kelola produk pakaian (lihat daftar, tambah, ubah, hapus). | Keyword: menuProduk cli produk pakaian */
     private void menuProduk() {
         System.out.println("\n--- [ KELOLA PRODUK / PAKAIAN ] ---");
         System.out.println("1. Tampilkan Semua Produk Baju");
@@ -98,6 +102,7 @@ public class MenuUtama {
         }
     }
 
+    /** NOTE: Mengambil seluruh produk dari ProdukDAO dan mencetak tabel terformat ke konsol CLI. | Keyword: tampilkanTabelProduk list produk cli */
     private void tampilkanTabelProduk() {
         List<Pakaian> list = service.getProdukDAO().getAllProduk();
         if (list.isEmpty()) {
@@ -123,6 +128,7 @@ public class MenuUtama {
         System.out.println("========================================================================================================================");
     }
 
+    /** NOTE: Membaca input produk baru dari terminal CLI, membuat objek Pakaian, dan menyimpannya lewat ProdukDAO.insertProduk. | Keyword: tambahProdukBaru create produk cli */
     private void tambahProdukBaru() {
         System.out.println("\n-- Tambah Produk Baju Baru --");
         System.out.print("ID Produk (contoh: BJ006): ");
@@ -153,6 +159,7 @@ public class MenuUtama {
         }
     }
 
+    /** NOTE: Mencari produk berdasarkan ID di CLI, mengizinkan pembaruan parsial tiap field (kosongkan untuk tetap), lalu menyimpan via ProdukDAO.updateProduk. | Keyword: ubahProduk edit update produk cli */
     private void ubahProduk() {
         System.out.print("\nMasukkan ID Produk yang ingin diubah: ");
         String id = scanner.nextLine().trim();
@@ -207,6 +214,7 @@ public class MenuUtama {
         }
     }
 
+    /** NOTE: Menghapus produk pakaian berdasarkan ID setelah konfirmasi y/n di terminal CLI. | Keyword: hapusProduk delete produk cli */
     private void hapusProduk() {
         System.out.print("\nMasukkan ID Produk yang ingin dihapus: ");
         String id = scanner.nextLine().trim();
@@ -224,6 +232,7 @@ public class MenuUtama {
     // =========================================================================
     // MENU 2: KELOLA PELANGGAN
     // =========================================================================
+    /** NOTE: Sub-menu CLI kelola pelanggan (tampilkan daftar, tambah baru, hapus). | Keyword: menuPelanggan cli pelanggan */
     private void menuPelanggan() {
         System.out.println("\n--- [ KELOLA PELANGGAN ] ---");
         System.out.println("1. Tampilkan Semua Pelanggan");
@@ -240,6 +249,7 @@ public class MenuUtama {
         }
     }
 
+    /** NOTE: Menampilkan tabel daftar pelanggan (Reguler & Member beserta poin/diskon) ke konsol CLI. | Keyword: tampilkanTabelPelanggan list pelanggan member cli */
     private void tampilkanTabelPelanggan() {
         List<Pelanggan> list = service.getPelangganDAO().getAllPelanggan();
         if (list.isEmpty()) {
@@ -266,6 +276,7 @@ public class MenuUtama {
         System.out.println("=============================================================================================");
     }
 
+    /** NOTE: Membaca input pelanggan baru dari CLI (pilihan Reguler atau Member dengan diskon) dan menyimpannya lewat PelangganDAO. | Keyword: tambahPelangganBaru create pelanggan member cli */
     private void tambahPelangganBaru() {
         System.out.println("\n-- Tambah Pelanggan Baru --");
         System.out.print("ID Pelanggan (contoh: PL004): ");
@@ -296,6 +307,7 @@ public class MenuUtama {
         }
     }
 
+    /** NOTE: Menghapus data pelanggan berdasarkan ID yang dimasukkan di terminal CLI. | Keyword: hapusPelanggan delete pelanggan cli */
     private void hapusPelanggan() {
         System.out.print("\nMasukkan ID Pelanggan yang ingin dihapus: ");
         String id = scanner.nextLine().trim();
@@ -309,6 +321,7 @@ public class MenuUtama {
     // =========================================================================
     // MENU 3: KELOLA SUPPLIER
     // =========================================================================
+    /** NOTE: Sub-menu CLI kelola supplier konveksi (tampilkan, tambah, hapus). | Keyword: menuSupplier cli supplier */
     private void menuSupplier() {
         System.out.println("\n--- [ KELOLA SUPPLIER KONVEKSI ] ---");
         System.out.println("1. Tampilkan Semua Supplier");
@@ -325,6 +338,7 @@ public class MenuUtama {
         }
     }
 
+    /** NOTE: Menampilkan tabel daftar supplier konveksi ke konsol CLI. | Keyword: tampilkanTabelSupplier list supplier cli */
     private void tampilkanTabelSupplier() {
         List<Supplier> list = service.getSupplierDAO().getAllSupplier();
         if (list.isEmpty()) {
@@ -346,6 +360,7 @@ public class MenuUtama {
         System.out.println("=============================================================================================");
     }
 
+    /** NOTE: Membaca input data supplier baru dari terminal CLI dan menyimpannya melalui SupplierDAO.insertSupplier. | Keyword: tambahSupplierBaru create supplier cli */
     private void tambahSupplierBaru() {
         System.out.println("\n-- Tambah Supplier Konveksi Baru --");
         System.out.print("ID Supplier (contoh: SP003): ");
@@ -367,6 +382,7 @@ public class MenuUtama {
         }
     }
 
+    /** NOTE: Menghapus supplier berdasarkan ID yang dimasukkan di terminal CLI. | Keyword: hapusSupplier delete supplier cli */
     private void hapusSupplier() {
         System.out.print("\nMasukkan ID Supplier yang ingin dihapus: ");
         String id = scanner.nextLine().trim();
@@ -380,6 +396,7 @@ public class MenuUtama {
     // =========================================================================
     // MENU 4: TRANSAKSI PENJUALAN BAJU (KASIR POS)
     // =========================================================================
+    /** NOTE: Alur transaksi penjualan kasir di CLI: panggil kasirAktif.aktivitas(), pilih pelanggan/tamu, input produk & qty berulang sampai 'SELESAI', lalu panggil service.prosesPenjualan. | Keyword: menuTransaksiPenjualan kasir penjualan cli transaksi */
     private void menuTransaksiPenjualan() {
         System.out.println("\n--- [ TRANSAKSI PENJUALAN BAJU (KASIR POS) ] ---");
         kasirAktif.aktivitas(); // Implementasi method aktivitas() polymorphism
@@ -453,6 +470,7 @@ public class MenuUtama {
     // =========================================================================
     // MENU 5: TRANSAKSI PEMBELIAN / RESTOCK BAJU
     // =========================================================================
+    /** NOTE: Alur transaksi restock di CLI: pilih supplier & panggil supplier.aktivitas(), input barang masuk berulang hingga 'SELESAI', lalu panggil service.prosesPembelian. | Keyword: menuTransaksiPembelian restock supplier cli transaksi */
     private void menuTransaksiPembelian() {
         System.out.println("\n--- [ TRANSAKSI PEMBELIAN / RESTOCK DARI KONVEKSI ] ---");
 
@@ -516,6 +534,7 @@ public class MenuUtama {
     // =========================================================================
     // MENU 6: LAPORAN & RIWAYAT TRANSAKSI
     // =========================================================================
+    /** NOTE: Sub-menu CLI laporan untuk mencetak riwayat penjualan, pembelian/restock, atau audit log ke terminal. | Keyword: menuLaporan laporan audit cli */
     private void menuLaporan() {
         System.out.println("\n--- [ LAPORAN & RIWAYAT TRANSAKSI ] ---");
         System.out.println("1. Laporan Riwayat Transaksi Penjualan");
@@ -535,6 +554,7 @@ public class MenuUtama {
     // =========================================================================
     // MENU 7: PENGATURAN DATABASE LAMP
     // =========================================================================
+    /** NOTE: Sub-menu CLI pengaturan database: menampilkan konfigurasi aktif, menguji koneksi, mengubah host/port/user/pass, atau menginisialisasi ulang tabel DB. | Keyword: menuPengaturanDatabase database konfigurasi cli */
     private void menuPengaturanDatabase() {
         System.out.println("\n--- [ PENGATURAN KONEKSI DATABASE LAMP MYSQL ] ---");
         System.out.println("Host       : " + DatabaseConnection.getHost());
@@ -601,11 +621,13 @@ public class MenuUtama {
         }
     }
 
+    /** NOTE: Menjeda eksekusi CLI hingga pengguna menekan Enter sebelum kembali ke menu utama. | Keyword: tekanEnter pause cli */
     private void tekanEnter() {
         System.out.print("\nTekan [Enter] untuk melanjutkan...");
         scanner.nextLine();
     }
 
+    /** NOTE: Memotong teks yang melebihi batas panjang maxLen dan menambahkan "..." agar tabel CLI tetap rapi. | Keyword: potongString truncate format teks cli */
     private String potongString(String str, int maxLen) {
         if (str == null) return "-";
         if (str.length() <= maxLen) return str;

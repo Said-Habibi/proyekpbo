@@ -13,6 +13,7 @@ import java.util.List;
  */
 public class ProdukDAO {
 
+    /** NOTE: Mengambil seluruh daftar produk pakaian dari tabel produk diurutkan berdasarkan id_produk ASC. | Keyword: getAllProduk select read list produk pakaian dao */
     public List<Pakaian> getAllProduk() {
         List<Pakaian> list = new ArrayList<>();
         String sql = "SELECT * FROM produk ORDER BY id_produk ASC";
@@ -41,6 +42,7 @@ public class ProdukDAO {
         return list;
     }
 
+    /** NOTE: Mencari satu data produk pakaian berdasarkan id_produk menggunakan PreparedStatement; mengembalikan null jika tidak ditemukan. | Keyword: getProdukById cari produk id dao */
     public Pakaian getProdukById(String idProduk) {
         String sql = "SELECT * FROM produk WHERE id_produk = ?";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -68,6 +70,7 @@ public class ProdukDAO {
         return null;
     }
 
+    /** NOTE: Menyimpan data produk pakaian baru ke tabel produk (INSERT); mengembalikan true jika baris berhasil ditambahkan. | Keyword: insertProduk tambah create produk pakaian dao */
     public boolean insertProduk(Pakaian p) {
         String sql = "INSERT INTO produk (id_produk, nama_produk, harga_beli, harga_jual, stok, ukuran, warna, kategori, bahan) "
                    + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
@@ -91,6 +94,7 @@ public class ProdukDAO {
         }
     }
 
+    /** NOTE: Memperbarui seluruh kolom data produk pakaian yang sudah ada berdasarkan id_produk (UPDATE). | Keyword: updateProduk ubah edit produk pakaian dao */
     public boolean updateProduk(Pakaian p) {
         String sql = "UPDATE produk SET nama_produk = ?, harga_beli = ?, harga_jual = ?, stok = ?, "
                    + "ukuran = ?, warna = ?, kategori = ?, bahan = ? WHERE id_produk = ?";
@@ -114,6 +118,7 @@ public class ProdukDAO {
         }
     }
 
+    /** NOTE: Memperbarui hanya kolom stok pada produk tertentu berdasarkan id_produk. | Keyword: updateStok stok produk dao */
     public boolean updateStok(String idProduk, int stokBaru) {
         String sql = "UPDATE produk SET stok = ? WHERE id_produk = ?";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -128,6 +133,7 @@ public class ProdukDAO {
         }
     }
 
+    /** NOTE: Menghapus data produk pakaian dari tabel produk berdasarkan id_produk (DELETE). | Keyword: deleteProduk hapus produk pakaian dao */
     public boolean deleteProduk(String idProduk) {
         String sql = "DELETE FROM produk WHERE id_produk = ?";
         try (Connection conn = DatabaseConnection.getConnection();

@@ -47,6 +47,7 @@ public class PenjualanPanel extends JPanel {
     private BigDecimal currentDiskon = BigDecimal.ZERO;
     private BigDecimal currentSubtotal = BigDecimal.ZERO;
 
+    /** NOTE: Constructor PenjualanPanel: membangun antarmuka kasir POS dan memuat daftar pelanggan serta produk pakaian. | Keyword: constructor penjualanPanel kasir pos gui */
     public PenjualanPanel(MainFrame mainFrame, TokoBajuService service) {
         this.mainFrame = mainFrame;
         this.service = service;
@@ -59,6 +60,7 @@ public class PenjualanPanel extends JPanel {
         refreshData();
     }
 
+    /** NOTE: Menyusun UI Kasir POS: atas pilih pelanggan + badge member, tengah tabel keranjang + input item/qty, kanan ringkasan diskon, tombol nominal cepat, & tombol bayar. | Keyword: initUI kasir pos keranjang pembayaran penjualanPanel gui */
     private void initUI() {
         // Top: Pemilihan Pelanggan
         JPanel topCard = UIUtils.createCardPanel();
@@ -291,12 +293,14 @@ public class PenjualanPanel extends JPanel {
         add(centerPanel, BorderLayout.CENTER);
     }
 
+    /** NOTE: Menambahkan nominal cepat (misal +50rb atau +100rb) ke nilai uang tunai yang sudah tertulis di input kasir. | Keyword: tambahNominalTunai tombol cepat tunai kasir penjualanPanel gui */
     private void tambahNominalTunai(long nominal) {
         BigDecimal current = parseUang(txtTunai.getText());
         BigDecimal baru = current.add(BigDecimal.valueOf(nominal));
         txtTunai.setText(baru.toPlainString());
     }
 
+    /** NOTE: Mengatur nilai input uang tunai kasir langsung ke nominal tertentu (misal 200rb atau 500rb). | Keyword: setNominalTunai tombol cepat tunai kasir penjualanPanel gui */
     private void setNominalTunai(long nominal) {
         txtTunai.setText(String.valueOf(nominal));
     }
@@ -304,7 +308,7 @@ public class PenjualanPanel extends JPanel {
     /**
      * Mem-parsing string uang secara aman, mendukung format polos (150000),
      * format bertitik (150.000), berkoma (150,000), maupun awalan Rp.
-     */
+     * NOTE: Mengonversi teks nominal uang (mendukung "Rp", titik/koma ribuan, dan desimal ,00/.00) menjadi BigDecimal aman tanpa error. | Keyword: parseUang parser nominal rupiah tunai kasir */
     public static BigDecimal parseUang(String text) {
         if (text == null) return BigDecimal.ZERO;
         String s = text.trim();
@@ -324,6 +328,7 @@ public class PenjualanPanel extends JPanel {
         }
     }
 
+    /** NOTE: Memperbarui badge status pelanggan (hijau dengan persen diskon & poin jika Member, abu jika Reguler) lalu menghitung ulang total belanja. | Keyword: updateInfoPelanggan member diskon badge penjualanPanel gui */
     private void updateInfoPelanggan() {
         PelangganItem pi = (PelangganItem) cmbPelanggan.getSelectedItem();
         if (pi == null || pi.pelanggan == null) return;
@@ -350,6 +355,7 @@ public class PenjualanPanel extends JPanel {
         hitungTotalBelanja();
     }
 
+    /** NOTE: Menghitung sisa stok tersedia real-time (stok DB dikurangi jumlah di keranjang) dan memberi warna merah jika habis atau <= 3 pcs. | Keyword: updateInfoStok cek sisa stok keranjang penjualanPanel gui */
     public void updateInfoStok() {
         PakaianItem pi = (PakaianItem) cmbProduk.getSelectedItem();
         if (pi != null && pi.pakaian != null) {
@@ -382,6 +388,7 @@ public class PenjualanPanel extends JPanel {
         }
     }
 
+    /** NOTE: Memvalidasi qty & stok terbaru dari DB, menambahkan/mengakumulasi produk ke keranjang, mereset spinner ke 1, dan memperbarui tabel serta total. | Keyword: tambahKeKeranjang validasi stok akumulasi keranjang kasir pos */
     public void tambahKeKeranjang() {
         PakaianItem item = (PakaianItem) cmbProduk.getSelectedItem();
         if (item == null || item.pakaian == null) {
@@ -489,6 +496,7 @@ public class PenjualanPanel extends JPanel {
         }
     }
 
+    /** NOTE: Menghapus baris item yang dipilih dari keranjang belanja lalu menghitung ulang total, kembalian, dan sisa stok. | Keyword: hapusItemKeranjang keranjang penjualanPanel gui */
     private void hapusItemKeranjang() {
         int row = tableKeranjang.getSelectedRow();
         if (row != -1 && row < keranjang.size()) {
@@ -501,6 +509,7 @@ public class PenjualanPanel extends JPanel {
         }
     }
 
+    /** NOTE: Mengosongkan seluruh isi keranjang belanja, input tunai, serta mereset tampilan total dan kembalian ke Rp 0. | Keyword: kosongkanKeranjang reset keranjang penjualanPanel gui */
     private void kosongkanKeranjang() {
         keranjang.clear();
         updateTabelKeranjang();
@@ -511,6 +520,7 @@ public class PenjualanPanel extends JPanel {
         lblKembalian.setForeground(UIUtils.COLOR_TEXT_MUTED);
     }
 
+    /** NOTE: Menyinkronkan isi List keranjang ke DefaultTableModel tabel kasir lengkap dengan perhitungan subtotal per baris. | Keyword: updateTabelKeranjang tabel keranjang kasir penjualanPanel */
     private void updateTabelKeranjang() {
         tableModel.setRowCount(0);
         for (TokoBajuService.ItemPesanan ip : keranjang) {
@@ -527,6 +537,7 @@ public class PenjualanPanel extends JPanel {
         }
     }
 
+    /** NOTE: Menghitung subtotal seluruh item di keranjang, potongan diskon jika pelanggan adalah PelangganMember, total akhir, dan memperbarui label kembalian. | Keyword: hitungTotalBelanja kalkulasi subtotal diskon member total kasir */
     private void hitungTotalBelanja() {
         currentSubtotal = BigDecimal.ZERO;
         for (TokoBajuService.ItemPesanan ip : keranjang) {
@@ -552,6 +563,7 @@ public class PenjualanPanel extends JPanel {
         hitungKembalian();
     }
 
+    /** NOTE: Menghitung selisih uang tunai dengan total belanja secara live; tampilkan "Kembalian" (hijau) atau "Kurang" (merah). | Keyword: hitungKembalian tunai kembalian kurang kasir pos */
     private void hitungKembalian() {
         String tunaiStr = txtTunai.getText().trim();
         if (tunaiStr.isEmpty()) {
@@ -571,6 +583,7 @@ public class PenjualanPanel extends JPanel {
         }
     }
 
+    /** NOTE: Memvalidasi keranjang & kecukupan uang tunai, memanggil TokoBajuService.prosesPenjualanGUI, menampilkan NotaDialog struk, lalu mereset keranjang. | Keyword: prosesPembayaran bayar checkout nota transaksi kasir pos */
     private void prosesPembayaran() {
         if (keranjang.isEmpty()) {
             JOptionPane.showMessageDialog(this,
@@ -631,6 +644,7 @@ public class PenjualanPanel extends JPanel {
         }
     }
 
+    /** NOTE: Memuat ulang daftar pelanggan (termasuk Pelanggan Umum) dan produk baju ke dropdown tanpa menghilangkan item yang sedang dipilih. | Keyword: refreshData dropdown pelanggan produk penjualanPanel gui */
     public void refreshData() {
         Pelanggan selectedP = null;
         if (cmbPelanggan.getSelectedItem() != null) {
@@ -675,31 +689,38 @@ public class PenjualanPanel extends JPanel {
         updateInfoPelanggan();
     }
 
+    /** NOTE: Mengambil list item pesanan di keranjang kasir (digunakan juga untuk unit testing). | Keyword: getter keranjang penjualanPanel */
     public List<TokoBajuService.ItemPesanan> getKeranjang() {
         return keranjang;
     }
 
+    /** NOTE: Mengambil komponen JComboBox daftar produk pakaian pada panel kasir. | Keyword: getter cmbProduk penjualanPanel */
     public JComboBox<PakaianItem> getCmbProduk() {
         return cmbProduk;
     }
 
+    /** NOTE: Mengambil komponen JSpinner jumlah beli pada panel kasir. | Keyword: getter spnJumlah penjualanPanel */
     public JSpinner getSpnJumlah() {
         return spnJumlah;
     }
 
+    /** NOTE: Mengambil label informasi sisa stok produk pada panel kasir. | Keyword: getter lblInfoStok penjualanPanel */
     public JLabel getLblInfoStok() {
         return lblInfoStok;
     }
 
+    /** NOTE: Mengambil komponen JTable keranjang belanja kasir. | Keyword: getter tableKeranjang penjualanPanel */
     public JTable getTableKeranjang() {
         return tableKeranjang;
     }
 
+    /** NOTE: Mengambil model tabel keranjang belanja kasir. | Keyword: getter tableModel penjualanPanel */
     public DefaultTableModel getTableModel() {
         return tableModel;
     }
 
     private record PelangganItem(Pelanggan pelanggan) {
+        /** NOTE: Memformat tampilan item pelanggan pada JComboBox dropdown kasir. | Keyword: toString pelangganItem combobox penjualanPanel */
         @Override
         public String toString() {
             if ("PL-GUEST".equals(pelanggan.getId())) return "👤 " + pelanggan.getNama();
@@ -708,6 +729,7 @@ public class PenjualanPanel extends JPanel {
     }
 
     private record PakaianItem(Pakaian pakaian) {
+        /** NOTE: Memformat tampilan item pakaian (ID, nama, ukuran, harga jual) pada JComboBox dropdown kasir. | Keyword: toString pakaianItem combobox penjualanPanel */
         @Override
         public String toString() {
             return pakaian.getIdProduk() + " - " + pakaian.getNamaProduk() +

@@ -29,6 +29,7 @@ public class PembelianPanel extends JPanel {
     private JLabel lblTotalBiaya;
     private BigDecimal currentTotal = BigDecimal.ZERO;
 
+    /** NOTE: Constructor PembelianPanel: membangun antarmuka restock barang dari supplier dan memuat pilihan supplier serta produk. | Keyword: constructor pembelianPanel restock supplier gui */
     public PembelianPanel(MainFrame mainFrame, TokoBajuService service) {
         this.mainFrame = mainFrame;
         this.service = service;
@@ -41,6 +42,7 @@ public class PembelianPanel extends JPanel {
         refreshData();
     }
 
+    /** NOTE: Menyusun UI PembelianPanel: atas pilih supplier, tengah input produk/qty & tabel daftar restock, kanan ringkasan biaya serta tombol proses restock. | Keyword: initUI restock pembelianPanel supplier gui */
     private void initUI() {
         // Top: Pilih Supplier
         JPanel topCard = UIUtils.createCardPanel();
@@ -175,6 +177,7 @@ public class PembelianPanel extends JPanel {
         add(centerPanel, BorderLayout.CENTER);
     }
 
+    /** NOTE: Menambahkan atau mengakumulasi jumlah produk pakaian ke daftar restock sementara lalu memperbarui tabel dan total biaya beli. | Keyword: tambahKeRestock restock daftar pembelianPanel gui */
     private void tambahKeRestock() {
         PakaianItem item = (PakaianItem) cmbProduk.getSelectedItem();
         if (item == null || item.pakaian == null) {
@@ -210,6 +213,7 @@ public class PembelianPanel extends JPanel {
         updateTabel();
     }
 
+    /** NOTE: Menghapus item restock yang dipilih di tabel dari daftar sementara. | Keyword: hapusItem restock pembelianPanel gui */
     private void hapusItem() {
         int row = tableRestock.getSelectedRow();
         if (row != -1 && row < daftarRestock.size()) {
@@ -218,11 +222,13 @@ public class PembelianPanel extends JPanel {
         }
     }
 
+    /** NOTE: Mengosongkan seluruh daftar barang restock sementara dan mereset total biaya ke Rp 0. | Keyword: kosongkanDaftar clear restock pembelianPanel gui */
     private void kosongkanDaftar() {
         daftarRestock.clear();
         updateTabel();
     }
 
+    /** NOTE: Menghitung subtotal berdasarkan harga beli (modal) tiap item restock, mengisi ulang tabel, dan memperbarui total biaya restock. | Keyword: updateTabel kalkulasi harga beli restock pembelianPanel */
     private void updateTabel() {
         tableModel.setRowCount(0);
         currentTotal = BigDecimal.ZERO;
@@ -244,6 +250,7 @@ public class PembelianPanel extends JPanel {
         lblTotalBiaya.setText("Total Biaya: " + UIUtils.formatRupiah(currentTotal));
     }
 
+    /** NOTE: Memvalidasi daftar restock & supplier terpilih, memanggil TokoBajuService.prosesPembelianGUI untuk menambah stok di DB, dan menampilkan bukti penerimaan barang. | Keyword: prosesRestock simpan pembelian stok supplier pembelianPanel gui */
     private void prosesRestock() {
         if (daftarRestock.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Daftar restock masih kosong!", "Peringatan", JOptionPane.WARNING_MESSAGE);
@@ -271,6 +278,7 @@ public class PembelianPanel extends JPanel {
         }
     }
 
+    /** NOTE: Mengisi ulang dropdown supplier konveksi dan produk pakaian dari database. | Keyword: refreshData dropdown supplier produk pembelianPanel gui */
     public void refreshData() {
         cmbSupplier.removeAllItems();
         List<Supplier> listS = service.getSupplierDAO().getAllSupplier();
@@ -286,6 +294,7 @@ public class PembelianPanel extends JPanel {
     }
 
     private record SupplierItem(Supplier supplier) {
+        /** NOTE: Memformat tampilan item supplier (ID, perusahaan, PIC) di dropdown restock. | Keyword: toString supplierItem combobox pembelianPanel */
         @Override
         public String toString() {
             return supplier.getId() + " - " + supplier.getNamaPerusahaan() + " (PIC: " + supplier.getNama() + ")";
@@ -293,6 +302,7 @@ public class PembelianPanel extends JPanel {
     }
 
     private record PakaianItem(Pakaian pakaian) {
+        /** NOTE: Memformat tampilan item pakaian (ID, nama, harga beli, stok) di dropdown restock. | Keyword: toString pakaianItem combobox pembelianPanel */
         @Override
         public String toString() {
             return pakaian.getIdProduk() + " - " + pakaian.getNamaProduk() +

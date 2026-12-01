@@ -7,6 +7,7 @@ import java.math.BigDecimal;
  * Uji Komponen dan Format UI Toko Baju.
  */
 public class UIComponentsTest {
+    /** NOTE: Pengujian komponen UI & logika kasir (format Rupiah, DAO, generator ID, parser nominal uang, dan tombol/akumulasi keranjang PenjualanPanel). | Keyword: main test verifikasi komponen ui penjualanPanel */
     public static void main(String[] args) {
         System.out.println("Memulai verifikasi komponen UI...");
 

@@ -15,6 +15,9 @@ import java.awt.GraphicsEnvironment;
  * atau beralih ke CLI jika dijalankan dengan argumen '--cli' atau di lingkungan headless.
  */
 public class Main {
+    /**
+     * NOTE: Titik masuk utama aplikasi; cek argumen '--cli'/'-c' dan mode headless untuk memilih jalan di mode CLI (MenuUtama) atau GUI Swing (MainFrame), lalu inisialisasi DB bila terkoneksi. | Keyword: main entrypoint cli gui headless startup
+     */
     public static void main(String[] args) {
         boolean forceCli = false;
         for (String arg : args) {

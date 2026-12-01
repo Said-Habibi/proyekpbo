@@ -35,6 +35,7 @@ public class ProdukPanel extends JPanel {
     private JTextField txtHargaJual;
     private JSpinner spnStok;
 
+    /** NOTE: Constructor ProdukPanel: menginisialisasi tampilan manajemen produk baju dan memuat data produk dari database. | Keyword: constructor produkPanel crud pakaian gui */
     public ProdukPanel(MainFrame mainFrame, TokoBajuService service) {
         this.mainFrame = mainFrame;
         this.service = service;
@@ -47,6 +48,7 @@ public class ProdukPanel extends JPanel {
         refreshData();
     }
 
+    /** NOTE: Membangun UI split-pane ProdukPanel: kiri tabel + kotak pencarian real-time (TableRowSorter), kanan form input dan tombol CRUD. | Keyword: initUI tabel search filter form produkPanel gui */
     private void initUI() {
         // Left Side: Tabel & Pencarian
         JPanel leftPanel = UIUtils.createCardPanel();
@@ -195,6 +197,7 @@ public class ProdukPanel extends JPanel {
         add(splitPane, BorderLayout.CENTER);
     }
 
+    /** NOTE: Memvalidasi input form produk (ID, nama, angka harga beli/jual), membuat objek Pakaian, lalu menyimpannya via ProdukDAO.insertProduk. | Keyword: tambahProduk create validasi pakaian produkPanel gui */
     private void tambahProduk() {
         String id = txtId.getText().trim();
         String nama = txtNama.getText().trim();
@@ -226,6 +229,7 @@ public class ProdukPanel extends JPanel {
         }
     }
 
+    /** NOTE: Memperbarui data produk terpilih berdasarkan ID pada form melalui ProdukDAO.updateProduk dan me-refresh seluruh panel. | Keyword: ubahProduk update edit pakaian produkPanel gui */
     private void ubahProduk() {
         String id = txtId.getText().trim();
         if (id.isEmpty()) {
@@ -257,6 +261,7 @@ public class ProdukPanel extends JPanel {
         }
     }
 
+    /** NOTE: Meminta konfirmasi dialog lalu menghapus produk terpilih dari database melalui ProdukDAO.deleteProduk. | Keyword: hapusProduk delete konfirmasi produkPanel gui */
     private void hapusProduk() {
         String id = txtId.getText().trim();
         if (id.isEmpty()) {
@@ -280,6 +285,7 @@ public class ProdukPanel extends JPanel {
         }
     }
 
+    /** NOTE: Mengosongkan seluruh field form produk, mengaktifkan kembali input ID, dan menghapus seleksi tabel. | Keyword: resetForm clear form produkPanel gui */
     private void resetForm() {
         txtId.setText("");
         txtId.setEditable(true);
@@ -294,6 +300,7 @@ public class ProdukPanel extends JPanel {
         tableProduk.clearSelection();
     }
 
+    /** NOTE: Mengambil ulang daftar seluruh Pakaian dari ProdukDAO dan mengisi ulang baris tabel produk dengan format Rupiah. | Keyword: refreshData muat tabel produkPanel gui */
     public void refreshData() {
         tableModel.setRowCount(0);
         List<Pakaian> list = service.getProdukDAO().getAllProduk();

@@ -24,6 +24,7 @@ public class LaporanPanel extends JPanel {
     private JLabel lblTotalOmzet;
     private JLabel lblTotalRestock;
 
+    /** NOTE: Constructor LaporanPanel: membangun tampilan laporan & audit trail transaksi serta memuat data awalnya. | Keyword: constructor laporanPanel riwayat audit gui */
     public LaporanPanel(MainFrame mainFrame, TokoBajuService service) {
         this.mainFrame = mainFrame;
         this.service = service;
@@ -36,6 +37,7 @@ public class LaporanPanel extends JPanel {
         refreshData();
     }
 
+    /** NOTE: Menyusun UI LaporanPanel: ringkasan total omzet/restock di atas dan JTabbedPane berisi 3 tabel (Riwayat Penjualan, Restock, Audit Trail). | Keyword: initUI tabel penjualan pembelian audit laporanPanel gui */
     private void initUI() {
         // Top Header
         JPanel topCard = UIUtils.createCardPanel();
@@ -113,6 +115,7 @@ public class LaporanPanel extends JPanel {
         add(reportTabs, BorderLayout.CENTER);
     }
 
+    /** NOTE: Memuat ulang daftar penjualan, pembelian/restock, dan audit log dari TransaksiDAO serta mengakumulasi total omzet dan pengeluaran. | Keyword: refreshData omzet restock audit laporanPanel gui */
     public void refreshData() {
         // 1. Penjualan
         modelPenjualan.setRowCount(0);

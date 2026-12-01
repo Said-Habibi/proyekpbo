@@ -13,6 +13,7 @@ import java.util.List;
  */
 public class PelangganDAO {
 
+    /** NOTE: Mengambil seluruh daftar pelanggan dari DB; otomatis memetakan baris "Member" menjadi objek PelangganMember dan selainnya menjadi Pelanggan reguler (polymorphism). | Keyword: getAllPelanggan select read list member reguler dao */
     public List<Pelanggan> getAllPelanggan() {
         List<Pelanggan> list = new ArrayList<>();
         String sql = "SELECT * FROM pelanggan ORDER BY id_pelanggan ASC";
@@ -50,6 +51,7 @@ public class PelangganDAO {
         return list;
     }
 
+    /** NOTE: Mencari satu data pelanggan berdasarkan id_pelanggan dan mengembalikannya sebagai PelangganMember atau Pelanggan biasa. | Keyword: getPelangganById cari pelanggan id member dao */
     public Pelanggan getPelangganById(String idPelanggan) {
         String sql = "SELECT * FROM pelanggan WHERE id_pelanggan = ?";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -85,6 +87,7 @@ public class PelangganDAO {
         return null;
     }
 
+    /** NOTE: Menambahkan pelanggan baru ke tabel pelanggan; jika objek bertipe PelangganMember maka ikut menyimpan poin dan diskon_persen. | Keyword: insertPelanggan tambah create pelanggan member dao */
     public boolean insertPelanggan(Pelanggan p) {
         String sql = "INSERT INTO pelanggan (id_pelanggan, nama, alamat, no_telepon, jenis_pelanggan, poin, diskon_persen) "
                    + "VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -112,6 +115,7 @@ public class PelangganDAO {
         }
     }
 
+    /** NOTE: Memperbarui data pelanggan di database termasuk poin dan diskon bila bertipe PelangganMember. | Keyword: updatePelanggan ubah edit pelanggan member dao */
     public boolean updatePelanggan(Pelanggan p) {
         String sql = "UPDATE pelanggan SET nama = ?, alamat = ?, no_telepon = ?, jenis_pelanggan = ?, poin = ?, diskon_persen = ? "
                    + "WHERE id_pelanggan = ?";
@@ -139,6 +143,7 @@ public class PelangganDAO {
         }
     }
 
+    /** NOTE: Memperbarui jumlah poin loyalitas pelanggan di database setelah transaksi penjualan member. | Keyword: updatePoin poin loyalitas member dao */
     public boolean updatePoin(String idPelanggan, int poinBaru) {
         String sql = "UPDATE pelanggan SET poin = ? WHERE id_pelanggan = ?";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -153,6 +158,7 @@ public class PelangganDAO {
         }
     }
 
+    /** NOTE: Menghapus data pelanggan dari tabel pelanggan berdasarkan id_pelanggan. | Keyword: deletePelanggan hapus pelanggan dao */
     public boolean deletePelanggan(String idPelanggan) {
         String sql = "DELETE FROM pelanggan WHERE id_pelanggan = ?";
         try (Connection conn = DatabaseConnection.getConnection();
